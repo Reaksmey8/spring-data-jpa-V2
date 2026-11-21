@@ -1,10 +1,12 @@
+server:
+  port: 9090
 spring:
   application:
-    name: spring-data-jpa
+    name: advance-ecommerce-api
 
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/practices-ecommerce
+    url: jdbc:postgresql://localhost:5432/ecommerce
     username: postgres
     password: YourNewPassword123
   jpa:
@@ -19,4 +21,4 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8180/realms/your-realm-name
+          issuer-uri: http://localhost:8180/realms/istad-oauth2

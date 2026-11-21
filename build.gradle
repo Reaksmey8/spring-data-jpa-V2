@@ -19,6 +19,8 @@ repositories {
 }
 
 dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
+
 
     // map struct
     annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'

@@ -1,9 +1,17 @@
+file-upload:
+  client-path: /file
+  server-path: C:/Users/Reaksmey/Pictures/fileupload/
+  base-uri: http://localhost:${server.port}${file-upload.client-path}
+
 server:
   port: 9090
 spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
   application:
     name: advance-ecommerce-api
-
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/ecommerce

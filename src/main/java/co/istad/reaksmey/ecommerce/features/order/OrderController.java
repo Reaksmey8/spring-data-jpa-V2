@@ -21,10 +21,10 @@ public class OrderController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public OrderResponse createNew(
-           @Valid @RequestBody CreateOrderRequest createOrderRequest,
-           @AuthenticationPrincipal Jwt jwt
+           @Valid @RequestBody CreateOrderRequest createOrderRequest
+
     ){
-        return orderService.createNew(createOrderRequest, jwt);
+        return orderService.createNew(createOrderRequest);
     }
 
 }

@@ -9,6 +9,6 @@ import org.springframework.stereotype.Service;
 @Service
 public interface OrderService {
 
-    public OrderResponse createNew(CreateOrderRequest createOrderRequest, Jwt jwt);
+    public OrderResponse createNew(CreateOrderRequest createOrderRequest);
 
 }

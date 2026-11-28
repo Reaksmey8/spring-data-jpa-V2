@@ -4,8 +4,12 @@ import co.istad.reaksmey.ecommerce.features.order.dto.CreateOrderRequest;
 import co.istad.reaksmey.ecommerce.features.order.dto.OrderResponse;
 import co.istad.reaksmey.ecommerce.features.products.Product;
 import co.istad.reaksmey.ecommerce.features.products.ProductRepository;
+import co.istad.reaksmey.ecommerce.security.AuthUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -24,7 +28,13 @@ public class OrderServiceImpl implements OrderService{
     private final OrderMapper orderMapper;
 
     @Override
-    public OrderResponse createNew(CreateOrderRequest createOrderRequest, Jwt jwt) {
+    public OrderResponse createNew(CreateOrderRequest createOrderRequest) {
+
+//        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+//        IO.println("auth: " + auth);
+//
+//        Jwt jwt = (Jwt) auth.getPrincipal();
+//        IO.println("jwt: "+ jwt.getSubject());
 
         List<OrderLine> validOrderLines = new ArrayList<>();
         final Order order = orderMapper.mapCreateOrderRequestToOrder(createOrderRequest);
@@ -56,7 +66,8 @@ public class OrderServiceImpl implements OrderService{
         // System data generation
         order.setOrderAt(Instant.now());
         order.setIsDeleted(false);
-        order.setOrderBy(jwt.getClaimAsString("preferred_username"));
+        order.setOrderBy(AuthUtils.extractUserId());
+//        order.setOrderBy(jwt.getClaimAsString("preferred_username"));
         order.setOrderLines(validOrderLines);
 
         Order saveOrder = orderRepository.save(order);

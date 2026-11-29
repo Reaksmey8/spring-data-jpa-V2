@@ -36,6 +36,14 @@ public class SecurityConfig {
 
         // 3. Endpoint security
         http.authorizeHttpRequests(endpoint -> endpoint
+                .requestMatchers(
+                        "/api/v1/auth/**",
+                        "/error",
+                        "/api/v1/files/**",
+                        "/swagger-ui/**",
+                        "/swagger-ui.html",
+                        "/v3/api-docs/**"
+                ).permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/products/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/categories/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/file/**").permitAll()

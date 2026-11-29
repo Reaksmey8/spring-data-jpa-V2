@@ -30,3 +30,9 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8180/realms/istad-oauth2
+
+keycloak:
+  server-url: http://localhost:8180
+  client-id: spring-boot-client
+  client-secret: a9qs9PVqxPnXLMoDpnnqcXyIR3hZHF59XrFGbfKsTDSEDF5NXl58dhPvbWkm5adpWycSOUPkZF9DFXfz7oQzt4
+  realm: istad-oauth2

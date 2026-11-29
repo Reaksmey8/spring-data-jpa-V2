@@ -19,6 +19,11 @@ repositories {
 }
 
 dependencies {
+
+    // keycloak dependency fir register client
+    implementation 'org.keycloak:keycloak-admin-client:26.0.13'
+
+    // spring security oauth2 resource server
     implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
 
 
